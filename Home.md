@@ -2,5 +2,4 @@ Welcome to the Couch Slacker wiki!
 
 What information are you looking for?
 
-* Integration tests
-
+* [Integration tests](https://github.com/Majlanky/couch-slacker/wiki/Integration-tests)
