@@ -2,6 +2,7 @@ Welcome to the Couch Slacker wiki!
 
 What information are you looking for?
 
+* [CouchDB layout with Couch Slacker](https://github.com/Majlanky/couch-slacker/wiki/CouchDB-layout-with-Couch-Slacker)
 * [Configuration](https://github.com/Majlanky/couch-slacker/wiki/Configuration)
 * [Document mapping](https://github.com/Majlanky/couch-slacker/wiki/Documents-mapping)
 * [Pagination and Couch Slacker](https://github.com/Majlanky/couch-slacker/wiki/Pagination-and-Couch-Slacker)
