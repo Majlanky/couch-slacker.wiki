@@ -1,0 +1,4 @@
+The CouchDB layout is pretty simple and free. There are databases, views, and documents floating in it. There are many ways how to manage documents in CouchDB. We can have more types of documents in the database which is a nice alternative for RDBMSs databases and tables. We omit tables and simply store more entities to one database. To ease access to documents in the system like this CouchDB provides views. 
+We have to admit we did not support this paradigm in CouchSlacker (but we are working on a solution).
+
+The best way how to use CouchDB with Couch Slacker right now is one entity to one database...
