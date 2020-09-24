@@ -30,7 +30,8 @@ This configuration tells Couch Slacker what to do at the beginning of the applic
 * create - creates all not existing databases.
 * drop - **deletes** and creates all databases. Can be very dangerous.
 * none - no operation is done
-Default value is *validate*.
+The default value is *validate*.
+This feature is linked to @EntityScan. **Only classes annotated by @Document and found by entity scan are processed**.
 ### default-shards ![](https://img.shields.io/badge/from%20version-v2.0.0-red)
 If Couch Slacker creates database, it is done with this number of shards.
 ### default-replicas ![](https://img.shields.io/badge/from%20version-v2.0.0-red)
