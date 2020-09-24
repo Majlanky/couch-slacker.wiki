@@ -1,10 +1,12 @@
 Every Spring Data has its own way how to map document/entity structure into POJO classes. The same applies if we talk about the ID attribute. It is a little bit sad we do not have a unified way how to do it (maybe it is something we can look for). 
 
-### Mapping of Mandatory Attributes ![](https://img.shields.io/badge/from%20version-v1.0.0-red)
+### Mapping of Mandatory Attributes ![](https://img.shields.io/badge/from%20version-v1.0.0-orange) ![](https://img.shields.io/badge/changed%20in%20version-v2.0.0-red)
+Changes in version 2.0.0:
+* Document renamed to DocumentBase
 
 CouchDB documents have ID and revision for every document and its names are set to the stone (_id and _rev). Both are a mandatory part of mapping. Because CouchDB documents are basically JSON, we are using [Jackson](https://github.com/FasterXML/jackson) annotations. The following is a basic POJO for a document without any data.
 ```java
-public class Document {
+public class DocumentBase {
 
     @JsonProperty("_id")
     @JsonInclude(Include.NON_NULL)
@@ -19,17 +21,20 @@ public class Document {
 ```
 Simple as that. To ease the definition of POJO classes, the Document class is part of Couch Slacker (as you may notice in README).
 
-### Database of Document ![](https://img.shields.io/badge/from%20version-v1.0.0-red) 
+### Database of Document ![](https://img.shields.io/badge/from%20version-v1.0.0-orange)  ![](https://img.shields.io/badge/changed%20in%20version-v2.0.0-red)
+Changes in version 2.0.0:
+* Database renamed to Document
+ 
 Every document must be stored in a database. Couch Slacker uses POJO class name as the database name (in fact uses lowered-cased name). If you need to use another database for the document, use Database annotation for POJO class.
 *Example*
 ```java
-@Database("anotherDB")
+@Document("anotherDB")
 public class Document {
     //omitted
 }
 ```
 
-### ID generation ![](https://img.shields.io/badge/from%20version-v1.1.0-red)  
+### ID generation ![](https://img.shields.io/badge/from%20version-v2.0.0-red)  
 Despite the fact, CouchDB is able to generate an ID for a document there a recommendation for not using it. It is the reason why Couch Slacker uses UUID.randomUUID for obtaining a unique ID for new documents by default. If your application needs another way how to generate an ID for new documents, CustomIDGeneration annotation and implement IdGenerator interface. The implementation of IdGenerator must be provided as a bean.
 *Example*
 ```java
