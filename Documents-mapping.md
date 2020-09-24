@@ -25,7 +25,7 @@ Simple as that. To ease the definition of POJO classes, the Document class is pa
 Changes in version 2.0.0:
 * Database renamed to Document
  
-Every document must be stored in a database. Couch Slacker uses POJO class name as the database name (in fact uses lowered-cased name). If you need to use another database for the document, use Database annotation for POJO class.
+Every document must be stored in a database. Couch Slacker uses POJO class name as the database name (in fact uses lowered-cased name). If you need to use another database for the document, use Database annotation for POJO class.   
 *Example*
 ```java
 @Document("anotherDB")
@@ -36,7 +36,6 @@ public class Document {
 
 ### ID generation ![](https://img.shields.io/badge/from%20version-v2.0.0-red)  
 Despite the fact, CouchDB is able to generate an ID for a document there a recommendation for not using it. It is the reason why Couch Slacker uses UUID.randomUUID for obtaining a unique ID for new documents by default. If your application needs another way how to generate an ID for new documents, CustomIDGeneration annotation and implement IdGenerator interface. The implementation of IdGenerator must be provided as a bean.
-*Example*
 ```java
 @CustomIdGeneration(CustomIdGenerator.class)
 public class Document {
