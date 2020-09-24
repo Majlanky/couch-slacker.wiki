@@ -29,6 +29,7 @@ This configuration tells Couch Slacker what to do at the beginning of the applic
 * validate - validates if all obtained databases exist. The application ends if not.
 * create - creates all not existing databases.
 * drop - **deletes** and creates all databases. Can be very dangerous.
+* none - no operation is done
 Default value is *validate*.
 ### default-shards ![](https://img.shields.io/badge/from%20version-v2.0.0-red)
 If Couch Slacker creates database, it is done with this number of shards.
