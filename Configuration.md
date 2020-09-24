@@ -34,5 +34,5 @@ Default value is *validate*.
 If Couch Slacker creates database, it is done with this number of shards.
 ### default-replicas ![](https://img.shields.io/badge/from%20version-v2.0.0-red)
 If Couch Slacker creates database, it is done with this number of replicas.
-### default-partitioned![](https://img.shields.io/badge/from%20version-v2.0.0-red)
+### default-partitioned ![](https://img.shields.io/badge/from%20version-v2.0.0-red)
 If Couch Slacker creates database, the database is or is not partitioned depending of this value.
