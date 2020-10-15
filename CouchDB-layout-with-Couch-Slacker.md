@@ -92,6 +92,7 @@ With mappings like the previous one Couch Slacker using view under _design/typed
 |some_id|some_revision|dog|max|some_data|||
 |some_id|some_revision|cat|garfield||some_data||
 |some_id|some_revision|dog|tweety|||some_data|
+
 As you may notice Document annotation processing has a default behavior that can be changed. The default processing behaves by the following rules:
 * if any of design, view, typeField, or type attributes are changed, the document is considered as accessByView = true (despite the fact the default value is false)
 * view and type has the default value as empty String but during processing lower-cased name of the class is used if the attribute of the annotation is not changed
