@@ -1,6 +1,6 @@
 Every Spring Data has its own way how to map document/entity structure into POJO classes. The same applies if we talk about the ID attribute. It is a little bit sad we do not have a unified way how to do it (maybe it is something we can look for). 
 
-### Mapping of Mandatory Attributes ![](https://img.shields.io/badge/from%20version-v1.0.0-orange) ![](https://img.shields.io/badge/changed%20in%20version-v2.0.0-red)
+### Mapping of Mandatory Attributes ![](https://img.shields.io/badge/from%20version-v1.0.0-orange) ![](https://img.shields.io/badge/changed%20in%20version-v2.0.0-green)
 Changes in version 2.0.0:
 * Document renamed to DocumentBase
 
@@ -21,7 +21,7 @@ public class DocumentBase {
 ```
 Simple as that. To ease the definition of POJO classes, the Document class is part of Couch Slacker (as you may notice in README).
 
-### Database of Document ![](https://img.shields.io/badge/from%20version-v1.0.0-orange)  ![](https://img.shields.io/badge/changed%20in%20version-v2.0.0-red)
+### Database of Document ![](https://img.shields.io/badge/from%20version-v1.0.0-orange)  ![](https://img.shields.io/badge/changed%20in%20version-v2.0.0-green)
 Changes in version 2.0.0:
 * Database renamed to Document
  
@@ -35,7 +35,7 @@ public class Document {
 ```
 **If you want to use more entities in one database read [this chapter](https://github.com/Majlanky/couch-slacker/wiki/CouchDB-layout-with-Couch-Slacker#more-entities-in-one-database-)**
 
-### ID generation ![](https://img.shields.io/badge/from%20version-v2.0.0-red)  
+### ID generation ![](https://img.shields.io/badge/from%20version-v2.0.0-green)  
 Despite the fact, CouchDB is able to generate an ID for a document there a recommendation for not using it. It is the reason why Couch Slacker uses UUID.randomUUID for obtaining a unique ID for new documents by default. If your application needs another way how to generate an ID for new documents, CustomIDGeneration annotation and implement IdGenerator interface. The implementation of IdGenerator must be provided as a bean.
 ```java
 @CustomIdGeneration(CustomIdGenerator.class)
