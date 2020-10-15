@@ -33,6 +33,7 @@ public class Document {
     //omitted
 }
 ```
+**If you want to use more entities in one database read [this chapter](https://github.com/Majlanky/couch-slacker/wiki/CouchDB-layout-with-Couch-Slacker#more-entities-in-one-database-)**
 
 ### ID generation ![](https://img.shields.io/badge/from%20version-v2.0.0-red)  
 Despite the fact, CouchDB is able to generate an ID for a document there a recommendation for not using it. It is the reason why Couch Slacker uses UUID.randomUUID for obtaining a unique ID for new documents by default. If your application needs another way how to generate an ID for new documents, CustomIDGeneration annotation and implement IdGenerator interface. The implementation of IdGenerator must be provided as a bean.
