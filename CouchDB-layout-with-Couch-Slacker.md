@@ -1,7 +1,7 @@
 The CouchDB layout is pretty simple and free. There are databases, views, and documents floating in it. There are many ways how to manage documents in CouchDB. We can have more types of documents in the database which is a nice alternative for RDBMSs databases and tables. We can omit tables and simply store more entities in one database. To ease access to documents in the system like this CouchDB provides views. 
 Couch Slacker was not supporting more entities in one database until version 2.1.0. In the 2.1.0 version, we implemented a new solution supporting work with the paradigm easily even from Spring Data.
 
-## Entity per database ![](https://img.shields.io/badge/from%20version-v1.0.0-red)
+## Entity per database ![](https://img.shields.io/badge/from%20version-v1.0.0-green)
 This approach to entity management is pretty simple. There is one database for each entity. For example, if there is a request to store animals, databases like dogs, cats, birds and etc. must exist. Mapping is pretty easy in this case
 ```java
 @Document("dogs")
