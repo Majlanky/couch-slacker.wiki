@@ -1,8 +1,9 @@
-![](https://img.shields.io/badge/from%20version-v1.1.0-green)
+![](https://img.shields.io/badge/from%20version-v2.0.0-green)
  
 One of the important parts of Spring Data is the pagination feature. Couch Slacker is using [_find](https://docs.couchdb.org/en/stable/api/database/find.html) to execute Mango queries under the hood of query methods. As you can see, part of the _find request is *limit* which has default values, it means a limit is always present. So what if the executed query should return more documents, than the limit. Let`s talk about the Couch Slacker solution.
 
-## Configuration
-TODO
-## Query methods with Page
-## Query methods with Slice
+## Solution
+Couch Slacker is dealing with the default *limit* value in _find by repeating a Mango query with skipping and merging data together. The default value of the *limit* is very low (25) in CouchDB so it can lead to many executed queries with lots of skipping which can lead to duplicities. To avoid the unwanted behavior Couch Slacker should do as less as possible query repeating. If there is the expectation of _find queries results in thousands, we should change the default *limit* to a bigger number. Couch Slacker uses 10000 as the default *limit* (*bulk-max-size* in [configuration](https://github.com/Majlanky/couch-slacker/wiki/Configuration)). The behavior is changed a little when Slice or Page is used in a query method, or the query method has the Top/Max part.   
+* If the Top/Max part is used the maximum from the query method is used as the limit.    
+* Slice processing does not need to count the final number of documents, the Slice size is used as the limit.    
+* On the other hand, Page processing needs to know the final number of documents, so repeated queries with skipping are done to get the final count of documents despite the fact the only shard is returned.
