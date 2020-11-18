@@ -5,6 +5,7 @@ Because the wiki is not versioned with the source code, we are trying to keep in
 What information are you looking for?
 
 * [CouchDB layout with Couch Slacker](https://github.com/Majlanky/couch-slacker/wiki/CouchDB-layout-with-Couch-Slacker)
+* [Querying database](https://github.com/Majlanky/couch-slacker/wiki/Quering-database)
 * [Configuration](https://github.com/Majlanky/couch-slacker/wiki/Configuration)
 * [Document mapping](https://github.com/Majlanky/couch-slacker/wiki/Documents-mapping)
 * [EntityScan and Schema Operation](https://github.com/Majlanky/couch-slacker/wiki/EntityScan-and-Schema-Operation)
