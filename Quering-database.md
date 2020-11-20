@@ -4,7 +4,7 @@ Despite the fact, Mango is incredible and very helpful, sometimes we want more. 
 
 Couch Slacker provides one more way how to query your data and be careful, it can be as tricky as salutary.
 
-## Quering via generic views ![](https://img.shields.io/badge/from%20version-v2.2.0-green)
+## Quering via generic views ![](https://img.shields.io/badge/from%20version-v2.2.1-green)
 
 Yes, you hear right, generic views. Things work very easily in this case. Every query is translated to a javascript map function and with it, a view is created enriched by _count reduce function. Emitting is done without value and the key is used only if a sort is requested. It provides an excellent way of how to count total documents matching the query and get the result as fast as possible. And yes there are dark sides 💀 .
 
@@ -15,3 +15,16 @@ To choose to query by views change the configuration value `couchdb.client.query
 ## Quering via Mango ![](https://img.shields.io/badge/from%20version-v1.0.0-green)
 
 As a complete listing let's mention the default strategy. The default strategy is the translation of query methods to Mango. In this case, only sorting indexes are created automatically. 
+
+## Overriding default strategy ![](https://img.shields.io/badge/from%20version-v2.2.1-green)
+In case, you want to run the whole app by one strategy but in one or a few queries you want to run the other strategy, there is the `Strategy` annotation. For example, let's assume that the default strategy is QueryStrategy.MANGO and we want to find X by something using a view. It is very easy, just watch:
+
+```java
+@Repository
+public interface XRepository extends PagingAndSortingRepository<X, String> {
+
+    @Strategy(QueryStrategy.VIEW)
+    List<X> findBySomething(@Param("something") Something something);
+
+}
+```
