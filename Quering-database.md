@@ -6,7 +6,7 @@ Couch Slacker provides one more way how to query your data and be careful, it ca
 
 ## Quering via generic views ![](https://img.shields.io/badge/from%20version-v2.2.1-green)
 
-Yes, you hear right, generic views. Things work very easily in this case. Every query is translated to a javascript map function and with it, a view is created enriched by _count reduce function. Emitting is done without value and the key is used only if a sort is requested. It provides an excellent way of how to count total documents matching the query and get the result as fast as possible. And yes there are dark sides 💀 .
+Yes, you hear right, generic views. Things work very easily in this case. Every query is translated to a javascript map function and with it, a view is created enriched by_count reduce function. Emitting is done without value and the key is used only if a sort is requested. It provides an excellent way of how to count total documents matching the query and get the result as fast as possible. And yes there are dark sides 💀 .
 
 You can use this way when your queries are repeated often and there are not many of the queries. It is absolutely not suitable for one-shot queries because every view must be calculated after creation (to be honest sometimes calculation of view and obtaining documents from it is faster than using Mango 🥵 )
 
@@ -28,3 +28,26 @@ public interface XRepository extends PagingAndSortingRepository<X, String> {
 
 }
 ```
+## Quering using prepared views ![](https://img.shields.io/badge/from%20version-v2.3.0-green)
+From the mentioned version there is a possibility to pass a result of view directly as a result of a query method. The best way to explain the feature is by an example:
+
+```java
+@Repository
+public interface XRepository extends PagingAndSortingRepository<X, String> {
+
+    @ViewQuery(design = "reqeustedDesign", view = "requestedView")
+    List<X> getMyView(Pageable pageable);
+
+}
+```
+Here we can see that ViewQuery annotation with an identification of the requested view is all needed to make it works. A pageable or sort parameters work with the solution too, but keep the limitation of view ordering on your mind. The feature supports reducing too:
+```java
+@Repository
+public interface XRepository extends PagingAndSortingRepository<X, String> {
+
+    @ViewQuery(design = "reqeustedDesign", view = "requestedView", reducing = true)
+    int getMyViewSum();
+
+}
+```
+By setting reducing of ViewQuery annotation to true we can get a reduced result of the view. The value JSON node is mapped into an instance of query method return type so if you use CUSTOM reduce function with an object as result, you can map it easily.
