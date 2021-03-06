@@ -14,6 +14,10 @@ couchdb:
     default-replicas: 3
     default-partitioned: false
     query-strategy: mango
+    mapping:
+      defualt:
+        - entityClass: "" #fully qualified entity class path
+          database: "overridingDatabaseName"
 ```
 ### url ![](https://img.shields.io/badge/from%20version-v1.0.0-green)  
 The URL must be configured, there is no default value. URL must contain IP/domain and port number. The scheme is not mandatory, HTTP is used when not configured.
@@ -46,3 +50,6 @@ Sets what query strategy is used mango or views. Possible values are:
 * mango   
 
 The default is *mango*. More information you can find [here](https://github.com/Majlanky/couch-slacker/wiki/Quering-database)
+
+### mapping ![](https://img.shields.io/badge/from%20version-v2.3.0-green)
+Map keyed by name of context. Values are lists of object contains entityClass and dabaseName attributes. More information you can find [here](https://github.com/Majlanky/couch-slacker/wiki/Database-context-changing)
