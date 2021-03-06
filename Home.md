@@ -11,4 +11,5 @@ What information are you looking for?
 * [Document mapping](https://github.com/Majlanky/couch-slacker/wiki/Documents-mapping)
 * [EntityScan and Schema Operation](https://github.com/Majlanky/couch-slacker/wiki/EntityScan-and-Schema-Operation)
 * [Pagination and Couch Slacker](https://github.com/Majlanky/couch-slacker/wiki/Pagination-and-Couch-Slacker)
+* [Database context changing](https://github.com/Majlanky/couch-slacker/wiki/Database-context-changing)
 * [Integration tests](https://github.com/Majlanky/couch-slacker/wiki/Integration-tests)
