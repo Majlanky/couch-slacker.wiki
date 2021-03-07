@@ -89,9 +89,9 @@ class DocumentService{
    @Autowired
    CouchDbContext context;
 
-   public addContext(String contextName, Document document){
-      DocumentDescriptor descriptor = new DocumentDesciptor(Document.class, "contextualDbName");
-      schemaProcessor.processSchema(context.add("newContext", descriptor), SchemaOperation.CREATE);
+   public addContext(String contextName, Class<?> entityClass, String contextualDbName){
+      DocumentDescriptor descriptor = new DocumentDesciptor(entityClass, contextualDbName);
+      schemaProcessor.processSchema(context.add(contextName, descriptor), SchemaOperation.CREATE);
    }
 
 }
