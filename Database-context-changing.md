@@ -22,6 +22,9 @@ couchdb:
 With the configuration, all Document class instances are stored in *overridingDatabase*.
 
 ## Using a contextual database name ![](https://img.shields.io/badge/from%20version-v2.3.0-green)
+
+**Schema processing is triggered for all contexts!**
+
 In case the application should process the same entity in more contexts we can declare all contexts in the configuration (or create context during runtime as you can see later). Repository look as usual:
 ```java
 class DocumentRepository extends CrudRepository<Document, String> {
@@ -70,4 +73,26 @@ class DocumentService{
 }
 ```
 
-**Schema processing is triggered for all contexts!**
+### Context created in runtime ![](https://img.shields.io/badge/from%20version-v2.3.0-green)
+
+If you want to declare contexts during runtime (for example from a database) you can add context or context extension to CouchDbContext. There is one thing to keep in mind:
+> Couch Slacker creates schemas for all entities during startup. If you create a new context, the schema must be created manually if not exists.
+
+The example of complete addition of new context:
+```java
+@Service
+class DocumentService{
+
+   @Autowired
+   CouchDBSchemaProcessor schemaProcessor;
+
+   @Autowired
+   CouchDbContext context;
+
+   public addContext(String contextName, Document document){
+      DocumentDescriptor descriptor = new DocumentDesciptor(Document.class, "contextualDbName");
+      schemaProcessor.processSchema(context.add("newContext", descriptor), SchemaOperation.CREATE);
+   }
+
+}
+```
