@@ -91,8 +91,9 @@ class DocumentService{
 
    public addContext(String contextName, Class<?> entityClass, String contextualDbName){
       DocumentDescriptor descriptor = new DocumentDesciptor(entityClass, contextualDbName);
-      schemaProcessor.processSchema(context.add(contextName, descriptor), SchemaOperation.CREATE);
+      schemaProcessor.processSchema(Arrays.asList(context.add(contextName, descriptor)), SchemaOperation.CREATE);
    }
 
 }
 ```
+In the case of schema-processing be careful what operation you use. If you going to use DROP operation and view-accessed entities, the call of *processSchema* method must be done for all of them (the parameter is a list) at once. It is because more calls cause dropping the database everytime, hence losing views of the previous entities.
